@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vergil | The Alpha and Omega</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root { 
+            --vergil-blue: #007BFF; 
+            --mirage-glow: rgba(0, 123, 255, 0.8);
+        }
+        
+        body { 
+            background-color: #000; 
+            color: #f0f4f8; 
+            font-family: 'Segoe UI', sans-serif;
+            cursor: none; 
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- SCROLLBAR --- */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: var(--vergil-blue); }
+
+        /* --- GLOBAL BACKGROUND --- */
+        .global-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2; object-fit: cover;
+        }
+        .dimmer-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+
+        /* --- MIMIR RGB CREDIT --- */
+        .mimir-credit {
+            background: linear-gradient(90deg, #ff0000, #007BFF, #ff0000, #00ff00, #ff0000);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rgb-flow 4s linear infinite;
+            filter: drop-shadow(0 0 8px rgba(0, 123, 255, 0.6));
+        }
+        @keyframes rgb-flow {
+            0% { background-position: 0% center; }
+            100% { background-position: 300% center; }
+        }
+
+        /* --- MIRAGE EDGE CURSOR --- */
+        #mirage-edge {
+            position: fixed;
+            width: 8px; height: 50px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(0, 123, 255, 0.4));
+            box-shadow: 0 0 15px var(--vergil-blue), 0 0 30px var(--mirage-glow);
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.05s linear;
+            transform-origin: center center;
+            border-radius: 2px;
+            backdrop-filter: blur(1px);
+        }
+        #mirage-edge::before {
+            content: ''; position: absolute; bottom: 15px; left: -10px;
+            width: 28px; height: 4px; background: white;
+            box-shadow: 0 0 10px var(--vergil-blue); border-radius: 2px;
+        }
+        .slash-trail {
+            position: fixed; width: 2px; height: 50px;
+            background: var(--vergil-blue); pointer-events: none;
+            z-index: 9999; opacity: 0.6; filter: blur(2px);
+        }
+
+        /* --- UI ELEMENTS --- */
+        .vergil-btn {
+            padding: 0.75rem 2.5rem; border: 2px solid var(--vergil-blue);
+            color: var(--vergil-blue); font-weight: 800; text-transform: uppercase;
+            transition: 0.4s; background: rgba(0,0,0,0.3); backdrop-filter: blur(5px);
+            display: inline-block;
+        }
+        .vergil-btn:hover {
+            background: var(--vergil-blue); color: white;
+            box-shadow: 0 0 20px var(--mirage-glow); transform: translateY(-3px);
+        }
+        .square-card {
+            aspect-ratio: 1/1; border: 2px solid var(--vergil-blue);
+            background: rgba(255,255,255,0.05); display: flex; align-items: center; 
+            justify-content: center; font-weight: 800; transition: 0.3s; text-transform: uppercase;
+        }
+        .square-card:hover { background: var(--vergil-blue); color: white; transform: scale(1.05); }
+        .side-bar-left { border-left: 8px solid var(--vergil-blue); padding-left: 2rem; }
+        .side-bar-right { border-right: 8px solid var(--vergil-blue); padding-right: 2rem; text-align: right; }
+        .media-box { 
+            width: 100%; max-width: 500px; height: 280px; 
+            border: 1px solid var(--vergil-blue); background: rgba(0,0,0,0.5); 
+            overflow: hidden; margin-top: 1.5rem;
+        }
+        .media-box img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Volume Slider Styling */
+        input[type=range] { -webkit-appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-runnable-track { background: #333; height: 4px; }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 12px; width: 12px;
+            background: var(--vergil-blue); margin-top: -4px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mirage-edge"></div>
+
+    <video autoplay loop muted playsinline class="global-bg">
+        <source src="Vid.mp4" type="video/mp4">
+    </video>
+    <div class="dimmer-overlay"></div>
+
+    <div class="fixed top-6 left-0 w-full z-[1000] flex justify-center pointer-events-none">
+        <span class="mimir-credit text-2xl font-black italic uppercase tracking-[0.5em]">
+            MIMIR
+        </span>
+    </div>
+
+    <section class="relative h-screen flex flex-col items-center justify-center text-center">
+        <div class="relative z-10" data-aos="zoom-out">
+            <h1 class="text-7xl md:text-8xl font-black italic text-white uppercase">
+                I NEED MORE <span class="text-blue-500">POWER</span>
+            </h1>
+            <button onclick="document.getElementById('forms').scrollIntoView()" class="vergil-btn mt-10">BEGIN</button>
+        </div>
+    </section>
+
+    <section id="forms" class="relative py-32 px-10">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-black mb-16 tracking-widest uppercase text-blue-500" data-aos="fade-up">Combat Forms</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
+                <div class="square-card" data-aos="zoom-in">DMC3</div>
+                <div class="square-card" data-aos="zoom-in" data-aos-delay="100">DMC4</div>
+                <div class="square-card" data-aos="zoom-in" data-aos-delay="200">DMC5</div>
+                <div class="square-card" data-aos="zoom-in" data-aos-delay="300">V / URIZEN</div>
+            </div>
+            <button onclick="document.getElementById('weapons').scrollIntoView()" class="vergil-btn" data-aos="fade-up">View Weapons</button>
+        </div>
+    </section>
+
+    <div id="weapons" class="relative py-20 border-t border-white/10">
+        <section class="min-h-[60vh] flex items-center px-10 py-16">
+            <div class="max-w-7xl mx-auto w-full flex justify-start">
+                <div class="w-full md:w-1/2 side-bar-left" data-aos="fade-right">
+                    <h2 class="text-4xl font-black italic text-blue-500 uppercase">Yamato</h2>
+                    <p class="font-bold text-gray-300">The legendary katana that separates the man from the devil.</p>
+                    <div class="media-box"><img src="https://c.tenor.com/HUlra26eTAIAAAAd/tenor.gif" alt="Yamato"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="min-h-[60vh] flex items-center px-10 py-16">
+            <div class="max-w-7xl mx-auto w-full flex justify-end">
+                <div class="w-full md:w-1/2 side-bar-right" data-aos="fade-left">
+                    <h2 class="text-4xl font-black italic text-blue-500 uppercase">Beowulf</h2>
+                    <p class="font-bold text-gray-300">Gauntlets and greaves that channel light into force.</p>
+                    <div class="media-box"><img src="https://c.tenor.com/UdOfMCAWaEwAAAAd/tenor.gif" alt="Beowulf"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="min-h-[60vh] flex items-center px-10 py-16">
+            <div class="max-w-7xl mx-auto w-full flex justify-start">
+                <div class="w-full md:w-1/2 side-bar-left" data-aos="fade-right">
+                    <h2 class="text-4xl font-black italic text-blue-500 uppercase">Mirage Edge</h2>
+                    <p class="font-bold text-gray-300">A manifestation of demonic power in the form of a relentless broadsword.</p>
+                    <div class="media-box"><img src="https://i.makeagif.com/media/2-20-2023/s--SBa.gif" alt="Mirage Edge"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="music-container" class="fixed left-6 bottom-10 z-[1000] flex items-center gap-4 group">
+        <div id="player-track" class="bg-black/90 border border-blue-500 p-5 backdrop-blur-xl translate-x-[-150%] opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:opacity-100 min-w-[200px]">
+            <p class="text-[10px] text-blue-400 font-bold uppercase tracking-tighter">Motivation Level: Max</p>
+            
+            <p id="song-title" class="text-sm font-black italic text-white">Bury the Light</p>
+            
+            <div class="flex items-center gap-3 mt-3">
+                <button onclick="togglePlay()" id="play-btn" class="text-xs font-bold text-blue-500 hover:text-white">PLAY</button>
+                <div class="flex-1 h-1 bg-gray-800 relative overflow-hidden">
+                    <div id="progress" class="absolute h-full bg-blue-500 w-0"></div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 mt-4">
+                <span class="text-[10px] text-gray-500">VOL</span>
+                <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5" class="w-full cursor-none">
+            </div>
+        </div>
+        
+        <button onclick="togglePlay()" class="w-14 h-14 rounded-full border-2 border-blue-500 bg-black/50 flex items-center justify-center shadow-[0_0_15px_rgba(0,123,255,0.5)] hover:scale-110 transition-transform cursor-none">
+            <span class="text-blue-500 text-xl">⚔️</span>
+        </button>
+
+        <audio id="bg-music" loop>
+            <source src="AudPower.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: false });
+        
+        // MIRAGE EDGE CURSOR
+        const blade = document.getElementById('mirage-edge');
+        let lastX = 0, lastY = 0;
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX, y = e.clientY;
+            const angle = Math.atan2(y - lastY, x - lastX) * 180 / Math.PI;
+            blade.style.left = x + 'px';
+            blade.style.top = y + 'px';
+            if (Math.abs(x - lastX) > 1 || Math.abs(y - lastY) > 1) {
+                blade.style.transform = `translate(-50%, -50%) rotate(${angle + 90}deg)`;
+            }
+            const trail = document.createElement('div');
+            trail.className = 'slash-trail';
+            trail.style.left = x + 'px'; trail.style.top = y + 'px';
+            trail.style.transform = blade.style.transform;
+            document.body.appendChild(trail);
+            setTimeout(() => trail.remove(), 150);
+            lastX = x; lastY = y;
+        });
+
+        document.addEventListener('mousedown', () => {
+            blade.style.boxShadow = "0 0 50px #fff, 0 0 100px var(--vergil-blue)";
+            blade.style.height = "75px";
+        });
+        document.addEventListener('mouseup', () => {
+            blade.style.boxShadow = "0 0 15px var(--vergil-blue), 0 0 30px var(--mirage-glow)";
+            blade.style.height = "50px";
+        });
+
+        // MUSIC LOGIC
+        const music = document.getElementById('bg-music');
+        const playBtn = document.getElementById('play-btn');
+        const progress = document.getElementById('progress');
+        const volumeSlider = document.getElementById('volume-slider');
+
+        music.volume = 0.5;
+
+        function togglePlay() {
+            if (music.paused) { music.play(); playBtn.innerText = "PAUSE"; }
+            else { music.pause(); playBtn.innerText = "PLAY"; }
+        }
+
+        music.addEventListener('timeupdate', () => {
+            if (music.duration) {
+                progress.style.width = (music.currentTime / music.duration) * 100 + '%';
+            }
+        });
+
+        volumeSlider.addEventListener('input', (e) => {
+            music.volume = e.target.value;
+        });
+    </script>
+</body>
+</html>
